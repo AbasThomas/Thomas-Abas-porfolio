@@ -71,8 +71,8 @@ const Hero = () => {
 
           <div className="hidden justify-end lg:flex">
             <div className="relative w-full max-w-[360px]">
-              <div className="absolute inset-x-7 top-4 h-[420px] rounded-lg border border-black" />
-              <div className="relative overflow-hidden rounded-lg border shadow-2xl border-black shadow-black/30">
+              <div className="absolute inset-x-7 top-4 h-[420px] rounded-lg " />
+              <div className="relative overflow-hidden rounded-lg  ">
                 <img
                   src="/assets/my_image.jpeg"
                   alt="Portrait of Thomas Abas"

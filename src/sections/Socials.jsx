@@ -28,9 +28,7 @@ const Socials = () => {
               Find me across the web.
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-white/55">
-            Placeholder links are wired in for now. Replace them in the constants file when your final URLs are ready.
-          </p>
+        
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

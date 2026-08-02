@@ -1,10 +1,20 @@
-import { SiTypescript } from "react-icons/si";
+import {
+  SiAngular,
+  SiJavascript,
+  SiPython,
+  SiTypescript,
+  SiVuedotjs,
+} from "react-icons/si";
 
 const languageBannerItems = [
   { name: "React", logo: "/assets/logos/react.svg" },
   { name: "Next.js", logo: "/assets/logos/nextjs.svg" },
-  { name: "JavaScript", logo: "/assets/logos/javascript.svg" },
+  { name: "Angular", Icon: SiAngular, color: "#dd0031" },
+  { name: "Vue.js", Icon: SiVuedotjs, color: "#42b883" },
+  { name: "JavaScript", Icon: SiJavascript, color: "#f7df1e" },
   { name: "TypeScript", Icon: SiTypescript, color: "#3178c6" },
+  { name: "Python", Icon: SiPython, color: "#3776ab" },
+  { name: "C#", logo: "/assets/logos/csharp.svg" },
   { name: "Tailwind CSS", logo: "/assets/logos/tailwindcss.svg" },
   { name: "Node.js", logo: "/assets/logos/nodejs.svg" },
   { name: "NestJS", logo: "/assets/logos/nestjs.svg" },
@@ -24,15 +34,46 @@ const languageBannerItems = [
 const skillGroups = [
   {
     title: "Frontend",
-    skills: ["React", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    skills: [
+      "React",
+      "Next.js",
+      "Angular",
+      "Vue.js",
+      "JavaScript",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "More frameworks",
+    ],
   },
   {
     title: "Backend",
-    skills: ["Java", "Spring Boot", "Node.js", "NestJS", "REST APIs", "Authentication"],
+    skills: [
+      "Java",
+      "Python",
+      "C#",
+      "Spring Boot",
+      "Node.js",
+      "NestJS",
+      "REST APIs",
+      "Authentication",
+    ],
   },
   {
     title: "Product Systems",
-    skills: ["Dashboards", "E-commerce", "AI features", "Developer tools", "Healthcare systems", "Event platforms"],
+    skills: [
+      "Dashboards",
+      "E-commerce",
+      "AI features",
+      "Web3 products",
+      "Developer tools",
+      "Healthcare systems",
+      "Event platforms",
+    ],
+  },
+  {
+    title: "Bots & Automation",
+    skills: ["Chatbots", "AI agents", "Workflow automation", "API integrations", "Webhooks", "Notifications"],
   },
   {
     title: "Workflow",
@@ -61,13 +102,12 @@ const LanguageBanner = () => {
         {repeatedItems.map((item, index) => (
           <div
             key={`${item.name}-${index}`}
-            className="language-marquee-card group/card relative flex min-w-40 items-center gap-3 overflow-hidden rounded-md border border-white/10 bg-zinc-950/80 px-4 py-3 text-white/75 transition duration-300 hover:-translate-y-1 hover:border-white/35 hover:bg-white/[0.07] hover:text-white"
+            className="language-marquee-card group/card relative flex min-w-60 items-center gap-4 rounded-xl border border-white/10 bg-zinc-950/80 px-5 py-3 text-white/75 transition duration-300 hover:border-white/25 hover:bg-white/[0.05] hover:text-white"
           >
-            <span className="language-marquee-shine" />
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] transition duration-300 group-hover/card:border-white/20">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] transition duration-300 group-hover/card:border-white/20">
               <LanguageIcon item={item} />
             </span>
-            <span className="relative z-[1] whitespace-nowrap text-sm font-medium">{item.name}</span>
+            <span className="relative z-[1] whitespace-nowrap text-base font-medium">{item.name}</span>
           </div>
         ))}
       </div>
@@ -82,7 +122,7 @@ const Skills = () => {
         <div className="mb-12 max-w-3xl">
           <p className="text-sm font-medium text-white/45">Skills</p>
           <h2 className="display-serif mt-4 text-5xl leading-none text-white md:text-6xl">
-              My Technical Skills.
+            My Technical Skills.
           </h2>
           <p className="mt-5 text-sm leading-7 text-white/55">
             I work across the full product surface: interfaces, APIs, integrations, deployment, and user workflows.

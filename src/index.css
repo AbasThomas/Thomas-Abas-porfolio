@@ -150,7 +150,7 @@ body {
   border-color: rgba(23, 19, 15, 0.14) !important;
 }
 
-.theme-light .divide-white\/10 > :not([hidden]) ~ :not([hidden]) {
+.theme-light .divide-white\/10> :not([hidden])~ :not([hidden]) {
   border-color: rgba(23, 19, 15, 0.14) !important;
 }
 
@@ -393,41 +393,7 @@ html {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-.language-marquee-card::after {
-  content: "";
-  position: absolute;
-  inset: auto 18px -18px;
-  height: 26px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-  filter: blur(24px);
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 300ms ease,
-    transform 300ms ease;
-}
 
-.language-marquee-card:hover::after {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.language-marquee-shine {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.16) 45%, transparent 68%);
-  opacity: 0;
-  transform: translateX(-90%);
-  transition:
-    opacity 260ms ease,
-    transform 620ms ease;
-}
-
-.language-marquee-card:hover .language-marquee-shine {
-  opacity: 1;
-  transform: translateX(90%);
-}
 
 @keyframes language-marquee {
   from {
@@ -455,7 +421,8 @@ html {
     "CRSV" 0.5,
     "ELSH" 0,
     "ELXP" 0;
-font-size: clamp(2.6rem, 9vw, 9.5rem);  line-height: 0.78;
+  font-size: clamp(2.6rem, 9vw, 9.5rem);
+  line-height: 0.78;
   letter-spacing: 0;
   white-space: nowrap;
   width: max-content;
@@ -465,15 +432,17 @@ font-size: clamp(2.6rem, 9vw, 9.5rem);  line-height: 0.78;
 }
 
 .ship-statement-ghost {
-  opacity: 0.12; /* faint "untyped" state — tweak or set to 0 to hide entirely */
+  opacity: 0.12;
+  /* faint "untyped" state — tweak or set to 0 to hide entirely */
   color: currentColor;
 }
 
 .ship-statement-clip {
   /* clip container grows left→right */
   pointer-events: none;
-  white-space: nowrap;          
-}                                                                   
+  white-space: nowrap;
+}
+
 .ship-statement-reveal {
   color: #ffffff;
 }
