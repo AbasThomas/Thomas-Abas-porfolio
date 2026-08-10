@@ -140,6 +140,7 @@ export const myProjects = [
       { id: 4, name: "Supabase", path: "/assets/logos/supabase.svg" },
     ],
   },
+  
     {
     id: 8,
     title: "Envvy",
