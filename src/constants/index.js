@@ -130,7 +130,7 @@ export const myProjects = [
     subDescription: [
       "UniBridge is a virtual campus platform designed to connect university students with peers and lecturers worldwide. It creates a collaborative online space where users can share resources, exchange knowledge, seek academic guidance, network for projects or study groups, and access educational materials—breaking down geographical barriers to foster richer learning experiences and community support in higher education.",
     ],
-    href: "https://unibridge.pxxl.pro/",
+    href: "https://unibridge-rust.vercel.app/",
     logo: "",
     image: "/assets/projects/unibridge.png",
     tags: [
@@ -151,7 +151,7 @@ export const myProjects = [
       "Focus on secure storage and encrypted handling of sensitive variables.",
       "Commands similar to Git for versioning and syncing environments.",
     ],
-    href: "https://envii.pxxl.pro/",
+    href: "https://envvy.vercel.app/",
     logo: "",
     image: "/assets/projects/envvy.png",
     tags: [
