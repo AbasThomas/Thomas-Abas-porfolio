@@ -67,7 +67,7 @@ const App = () => {
     const handleAnchorClick = (event) => {
       const anchor = event.target.closest('a[href^="#"]');
       if (!anchor) return;
-
+w
       const target = anchor.getAttribute("href");
       if (!target) return;
 
