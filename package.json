@@ -17,6 +17,8 @@
     "@studio-freight/lenis": "^1.0.42",
     "@tailwindcss/vite": "^4.1.8",
     "@types/three": "^0.173.0",
+    "@watchupltd/browser": "^0.2.1",
+    "@watchupltd/react": "^0.2.2",
     "clsx": "^2.1.1",
     "cobe": "^0.6.3",
     "framer-motion": "^12.23.24",
