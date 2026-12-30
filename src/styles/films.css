@@ -1,0 +1,55 @@
+/* The cinema when a film is running: lights down, the room lit by the picture, and everybody sits up. */
+.cinema { --glow: rgb(40 52 58); }
+.cinema-screen { transition: box-shadow 0.9s; box-shadow: 0 0 0 0 transparent, 0 0 0 0 rgb(3 8 12 / 0); }
+.cinema[data-rolling] .cinema-screen { box-shadow: 0 0 150px 26px var(--glow), 0 0 0 200vmax rgb(3 8 12 / 0.9); transition: box-shadow 0.35s linear; }
+.cinema-screen { z-index: 1; } .cinema-foot { z-index: 2; transition: opacity 0.6s !important; } .cinema[data-rolling] .cinema-foot { opacity: 0.0; } .cinema[data-rolling] .cinema-foot:is(:hover, :focus-within) { opacity: 1; }
+html[data-rolling] :is(.route, .quick) { opacity: 0; transition: opacity 0.8s; } html[data-rolling] :is(.route, .quick):is(:hover, :focus-within) { opacity: 1; } :is(.route, .quick) { transition: opacity 0.5s; }
+.audience { position: absolute; z-index: 3; left: 0; bottom: 0; width: 100%; height: clamp(5rem, 17vh, 10.5rem); pointer-events: none; translate: 0 62%; opacity: var(--lit); transition: translate 1.3s cubic-bezier(0.25, 0.9, 0.3, 1); } .cinema[data-rolling] .audience { translate: 0 6%; }
+.audience .is-back { fill: #15303f; } .audience .is-front { fill: #0c1f2a; transition: fill 0.6s; } .cinema[data-rolling] .audience .is-back { fill: color-mix(in srgb, var(--glow) 24%, #04090d); } .cinema[data-rolling] .audience .is-front { fill: #03070a; } .audience .is-back { transition: fill 0.5s; }
+.his-hat { fill: #2f7650; } .his-band { fill: #143527; } .cinema[data-rolling] .his-hat { fill: #1d4c34; }
+.sitter { animation: lean 8s ease-in-out infinite alternate; animation-play-state: paused; } .is-lit .sitter { animation-play-state: running; }
+@keyframes lean { 0%, 35% { transform: none; } 55% { transform: translate(5px, 2px) rotate(3deg); } 80%, 100% { transform: translate(-4px, 1px) rotate(-2.5deg); } }
+
+/* Three, two, one */
+.leader { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: #d9d5c3 url(/paper/grain.png); color: #1c211d; animation: leader-out 1.65s steps(1) forwards; pointer-events: none; }
+.leader svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; z-index: 1; }
+.leader b { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; font: 300 clamp(5rem, 17vw, 15rem)/1 var(--serif); opacity: 0; animation: number 0.55s calc(var(--i) * 0.55s) steps(1); }
+.leader-hand { position: absolute; left: 50%; top: 50%; width: 220%; aspect-ratio: 1; translate: -50% -50%; background: conic-gradient(rgb(28 33 29 / 0.26) var(--sweep, 0deg), transparent 0); animation: sweep-round 0.55s linear 3; }
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes sweep-round { to { --sweep: 360deg; } } @keyframes number { 0% { opacity: 1; } 100% { opacity: 0; } } @keyframes leader-out { 0%, 99% { visibility: visible; } 100% { visibility: hidden; } }
+
+/* The cutting room: every film, laid out on the light */
+.cutting-room { padding-top: var(--s8); overflow-x: clip; }
+.cutting-room > header { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--s6); } .cutting-room h3 { grid-column: 1 / span 7; font: 300 clamp(2.8rem, 6.2vw, 5.4rem)/0.96 var(--serif); letter-spacing: -0.032em; } .cutting-room .lead { grid-column: 8 / -1; }
+.take + .take { margin-top: var(--s6); }
+.take-words { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; margin-bottom: 1.4rem; } .take-words h4 { grid-column: 1 / span 5; font: 300 clamp(1.7rem, 3vw, 2.6rem)/1.04 var(--serif); letter-spacing: -0.024em; } .take-words h4 { grid-row: 1 / span 2; } .take-words p { grid-column: 6 / -1; max-width: 33rem; line-height: 1.45; } .take-words span { grid-column: 6 / -1; margin-top: 0.3rem; color: var(--on-soft); font-size: 1rem; line-height: 1.4; }
+.is-feature h4 { font-size: clamp(2.3rem, 4.6vw, 4rem); }
+.run { overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 1.1rem; margin-block: -1.1rem; cursor: grab; } .run::-webkit-scrollbar { display: none; } .run.is-pulled { cursor: grabbing; } .run.is-pulled .cell { pointer-events: none; }
+.celluloid { --h: clamp(7.4rem, 11.5vw, 10rem); --cell: calc(var(--h) * 1.7778); position: relative; width: max-content; min-width: 100%; padding: 2.1rem 0; background: #0b1316; box-shadow: 0 26px 40px -24px rgb(0 0 0 / 0.9); }
+.celluloid.is-tall { --h: clamp(12rem, 18.5vw, 16.5rem); --cell: calc(var(--h) * 0.5625); } .is-feature .celluloid { --h: clamp(9.5rem, 18vw, 16rem); }
+.celluloid::before, .celluloid::after { content: ""; position: absolute; left: 0; right: 0; height: 0.72rem; background: repeating-linear-gradient(90deg, transparent 0 7px, #d8dccb 7px 17px, transparent 17px 24px); opacity: 0.85; } .celluloid::before { top: 0.42rem; } .celluloid::after { bottom: 0.42rem; }
+.edge-print { position: absolute; left: 0; right: 0; bottom: 1.28rem; display: flex; color: #e9a13b; font: 500 0.6rem/1 var(--sans); letter-spacing: 0.08em; opacity: 0.8; } .edge-print i { flex: 0 0 var(--cell); padding-left: 0.6rem; font-style: normal; white-space: nowrap; overflow: hidden; }
+.exposed { position: relative; width: calc(var(--n) * var(--cell)); height: var(--h); margin-inline: auto; display: flex; } .exposed img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; }
+.cell { position: relative; flex: 0 0 var(--cell); height: 100%; box-shadow: inset 4px 0 0 #0b1316, inset -4px 0 0 #0b1316; background: rgb(5 12 16 / 0.2); transition: background-color 0.25s; }
+.cell::after { content: ""; position: absolute; inset: -5px 0; border: 3px solid #f5c978; opacity: 0; scale: 0.97; transition: opacity 0.2s, scale 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); pointer-events: none; }
+.cell span { position: absolute; left: 0.8rem; bottom: 0.6rem; padding: 0.35rem 0.55rem 0.3rem; background: #f5c978; color: #143527; font: 400 1rem/1 var(--text); font-variant-numeric: lining-nums tabular-nums; opacity: 0; translate: 0 5px; transition: opacity 0.2s, translate 0.3s; }
+@media (hover: hover) { .cell:hover { background: transparent; } .cell:hover::after { opacity: 1; scale: 1; } .cell:hover span { opacity: 1; translate: 0; } }
+.cell:focus-visible { outline: none; background: transparent; } .cell:focus-visible::after { opacity: 1; scale: 1; } .cell:focus-visible span { opacity: 1; translate: 0; }
+/* The film runs out of the light before it reaches the menus. */
+@media (min-width: 1180px) { .run { -webkit-mask: linear-gradient(90deg, transparent 1.5rem, #000 13rem calc(100% - 13rem), transparent calc(100% - 1.5rem)); mask: linear-gradient(90deg, transparent 1.5rem, #000 13rem calc(100% - 13rem), transparent calc(100% - 1.5rem)); } }
+.cutting-room .stubs { margin-top: var(--s7); }
+
+@media (max-width: 760px) {
+  .cutting-room > header, .take-words { grid-template-columns: minmax(0, 1fr); row-gap: 0.6rem; } .cutting-room > header > *, .take-words > * { grid-column: 1 !important; grid-row: auto !important; margin-top: 0 !important; }
+  .celluloid { --h: 8.4rem; } .celluloid.is-tall { --h: 13.5rem; } .is-feature .celluloid { --h: 10.5rem; } .audience { height: 5.5rem; }
+  /* No hovering here, so the times are always on. */
+  .cell span { opacity: 0.94; translate: 0; font-size: 0.875rem; left: 0.6rem; bottom: 0.45rem; }
+}
+/* A phone on its side: the screen takes the height, and the words sit beside it. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .audience { display: none; }
+  .cinema-in { flex-direction: row; justify-content: center; padding: 3.25rem var(--edge) 0; gap: 1.5rem; } .cinema-screen { width: min(calc((100svh - 4.75rem) * 1.41421), 62vw); flex: none; }
+  .cinema-foot { width: auto; flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 1rem; } .cinema-about { flex: none; font-size: 1rem; } .cinema-title b { font-size: 1.2rem; }
+}
+[data-mode="plain"] .audience { display: none; } [data-mode="plain"] .sitter { animation: none; }
+@media (prefers-reduced-motion: reduce) { .leader { display: none; } }

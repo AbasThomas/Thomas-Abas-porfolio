@@ -1,0 +1,92 @@
+:root {
+  --ground: #f3f3ee;
+  --letter: #dddfd5;
+  --letter-lit: #cfd2c6;
+  --ink: #23241f;
+  --soft: #5a5b52;
+  --line: #d2d3c8;
+  --sheet: #fff;
+  --blue: #41609f;          /* the drafting pencil: guides, threads, whatever is selected */
+  --display: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --text: "Geist Variable", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body { background: var(--ground); color: var(--ink); font: 400 16px/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+html.js body { overflow: hidden; overscroll-behavior: none; }
+h1, h2, h3, .p-line, .habit, .lede { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+h1, h2 { letter-spacing: -0.02em; line-height: 1.02; }
+ul { list-style: none; }
+img, svg { display: block; }
+button, input, textarea { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; }
+button { cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+h1:focus-visible, h2:focus-visible, h3:focus-visible { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.link { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 0.07em; text-underline-offset: 0.22em; text-align: left; }
+.link:hover { color: var(--blue); }
+.solid { background: var(--ink); color: var(--ground); padding: 0.6em 1.1em; }
+.solid:hover { background: var(--blue); }
+.solid:disabled { opacity: 0.55; cursor: default; }
+
+/* parts shared by the canvas, the sheet and the list. Sizes are in em so each place can set its own scale. */
+.shot { width: 100%; height: auto; background: var(--sheet); outline: 1px solid var(--line); }
+.portrait { object-fit: cover; }
+
+.dial { position: relative; }
+.dial-day { font-family: var(--display); font-size: 2.6em; line-height: 1; font-variant-numeric: tabular-nums; }
+.dial-last { position: absolute; right: 0; top: 1em; color: var(--soft); }
+.dial-track { position: relative; height: 2.4em; margin: 0.4em 0 0.5em; }
+.dial-ticks { position: absolute; inset: 0; border-bottom: 0.08em solid var(--ink); pointer-events: none; }
+.dial-ticks i { position: absolute; bottom: 0; width: 0.14em; height: 1em; margin-left: -0.07em; background: #a9aa9e; transition: height 0.25s, background 0.25s; }
+.dial-ticks i.is-fired { height: 1.6em; background: var(--ink); }
+.dial-ticks i.is-bad.is-fired { background: var(--blue); height: 2.1em; }
+.dial-ticks b { position: absolute; bottom: -0.55em; width: 1.1em; height: 1.1em; margin-left: -0.55em; border-radius: 50%; background: var(--ink); }
+.dial input { position: absolute; left: 0; bottom: -0.9em; width: 100%; height: 2.6em; opacity: 0; cursor: ew-resize; }
+.dial input:focus-visible { opacity: 1; appearance: none; }
+.dial .link { margin-top: 0.7em; }
+
+.dial-log { list-style: none; margin-top: 1.6em; font-size: 0.8em; }
+.dial-log li { display: flex; padding: 0.42em 0; border-top: 1px solid var(--line); color: #75766b; transition: color 0.25s; }
+.dial-log span { width: 6em; font-variant-numeric: tabular-nums; }
+.dial-log .is-fired { color: var(--ink); }
+.dial-log .is-bad.is-fired { color: var(--blue); }
+
+.seed figcaption { color: var(--soft); max-width: 34em; }
+.seed svg { width: 100%; margin: 1.1em 0 0.9em; overflow: visible; }
+.seed text { font: 400 15px var(--text); fill: var(--ink); }
+.seed circle { fill: #97988c; }
+.seed .fail { stroke: var(--blue); stroke-width: 2.2; }
+.seed-n { margin-left: 1.4em; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+.drawing svg, .envfile, .fanout { width: 100%; height: auto; overflow: visible; }
+.drawing path, .fanout path { fill: none; stroke: #8f9085; stroke-width: 1.4; }
+.drawing .blue path { stroke: var(--blue); stroke-width: 1.8; }
+.drawing text, .fanout text { font: 400 16px var(--text); fill: var(--ink); }
+.drawing figcaption { color: var(--soft); font-size: 0.875em; margin-top: 0.8em; }
+.fanout circle { fill: var(--ink); }
+.fanout .now { fill: var(--blue); }
+.envfile .paper { fill: var(--sheet); stroke: #bfc0b4; }
+.envfile .fold { fill: var(--ground); stroke: #bfc0b4; }
+.envfile text { font: 400 12.5px var(--text); fill: var(--soft); }
+.envfile .name { font: 400 25px var(--display); fill: var(--ink); }
+.envfile rect { fill: #d9dad0; }
+.envfile .versions path { stroke: #8f9085; stroke-width: 1.4; }
+.envfile .versions circle { fill: #8f9085; }
+.envfile .versions .now { fill: var(--blue); }
+
+.p-facts dt { color: var(--soft); }
+.p-facts dd { margin-bottom: 0.9em; }
+.p-links { margin-bottom: 1.5em; display: flex; flex-wrap: wrap; gap: 0.5em 1.6em; }
+.p-habit { display: block; }
+
+.write { display: grid; gap: 1em; }
+.write label { display: grid; gap: 0.2em; color: var(--soft); }
+.write input, .write textarea { width: 100%; color: var(--ink); border-bottom: 0.07em solid #8f9085; padding: 0.3em 0; resize: none; }
+.write input:focus, .write textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0.07em 0 var(--blue); }
+.write .solid { justify-self: start; }
+.write [role="status"]:empty { display: none; }

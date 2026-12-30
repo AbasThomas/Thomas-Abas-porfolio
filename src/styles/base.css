@@ -1,0 +1,192 @@
+:root {
+  /* Every colour is taken from the portrait on the stamp. */
+  --sky: #dfeecd;        /* set live as the day passes */
+  --paper: #f8f8ee;      /* must match PAPER in paper/stage.js */
+  --reverse: #bfdce6;
+  --ink: #143527;
+  --soft: #4a6558;
+  --green: #2f7650;
+  --red: #b94e35;
+  --line: rgb(20 53 39 / 0.18);
+  --pen: #1f3f52;
+  --on: var(--ink);      /* what is written on the sky */
+  --on-soft: #37564a;
+
+  --serif: "Fraunces Display", "Iowan Old Style", Georgia, serif;
+  --text: "Fraunces Text", "Iowan Old Style", Georgia, serif;
+  --sans: "Geist", system-ui, sans-serif;
+  --mono: var(--sans);
+  --hand: "La Belle Aurore", "Bradley Hand", cursive;
+  --cloud: 1;
+
+  /* One spacing scale, in steps of 8px. Everything below is built from these. */
+  --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s5: 3rem; --s6: 4.5rem; --s7: 7rem; --s8: 10rem;
+  --gutter: clamp(1.25rem, 2.4vw, 2rem);
+
+  --edge: clamp(1rem, 4vw, 3rem);
+  /* Leaves room for the chapter route in the left margin. */
+  --sheet: min(65rem, calc(100vw - 2 * var(--edge)));
+  color-scheme: light;
+}
+[data-night="true"] { --on: #edf5e2; --on-soft: #b9d0c8; }
+@media (min-width: 1180px) { :root { --sheet: min(65rem, calc(100vw - 25rem)); } }
+
+/* Everything is measured in rem, so on a big monitor the whole letter simply gets bigger. */
+@media (min-width: 1800px) and (min-height: 900px) { html { font-size: 112.5%; } }
+@media (min-width: 2300px) and (min-height: 1150px) { html { font-size: 137.5%; } }
+@media (min-width: 3600px) and (min-height: 1800px) { html { font-size: 200%; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; background: var(--sky); }
+button.link { font: inherit; }
+body { color: var(--ink); font: 360 1.125rem/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+ul, ol { list-style: none; padding: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
+p { text-wrap: pretty; }
+[tabindex="-1"]:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 2px; }
+::selection { background: rgb(143 193 211 / 0.5); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 40; top: 0.6rem; left: 0.6rem; padding: 0.6rem 1rem; background: var(--ink); color: var(--paper); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.hand { font-family: var(--hand); color: var(--pen); line-height: 1; }
+
+/* Links are ruled in ink; the rule is redrawn from the left on hover. */
+.link { display: inline-block; color: inherit; text-decoration: none; padding: 0.35rem 0; background: linear-gradient(var(--red), var(--red)) 0 calc(100% - 0.3rem) / 0 1px no-repeat, linear-gradient(currentColor, currentColor) 0 calc(100% - 0.3rem) / 100% 1px no-repeat; transition: background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.link.is-quiet { color: var(--soft); }
+@media (hover: hover) { .link:hover { background-size: 100% 1px, 100% 1px; } }
+
+/* The day outside. Layers, back to front: sky, paper, near clouds, words. */
+.sky, .sky .clouds { position: fixed; inset: 0; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.sky { z-index: 0; background: linear-gradient(#dfeecd, #eff5df); }
+.sky > * { position: absolute; }
+.sky .grain { inset: 0; background: url(/sky/grain.png); opacity: 0.55; }
+.sky .land { inset: 0; }
+.land > div { position: absolute; inset: 0; visibility: hidden; }
+.land i { position: absolute; left: 0; right: 0; bottom: 0; }
+/* The country rises into view as it arrives. */
+.sky .land { animation: ashore 1.5s cubic-bezier(0.2, 0.75, 0.2, 1) both; }
+.land img, .cloud img { opacity: 0; transition: opacity 0.9s; } .land img.is-in, .cloud img.is-in { opacity: 1; }
+@keyframes ashore { from { transform: translateY(12vh); } }
+@keyframes appear { from { opacity: 0; translate: 0 0.9rem; } }
+.route, .quick { animation: appear 0.9s 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
+.arrival h1 { animation: appear 0.9s 0.1s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; } .arrival-cue { animation: appear 0.6s backwards; } .arrival-also { animation: appear 0.9s 0.35s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
+.land img { position: absolute; left: 0; bottom: -1px; width: max(150vw, 175vh); max-width: none; height: auto; will-change: transform; }
+/* The light spreads through the haze. */
+.sky .disc::after { content: ""; position: absolute; inset: -190%; border-radius: 50%; background: radial-gradient(closest-side, transparent 20.5%, rgb(255 253 240 / 0.42) 21.2%, rgb(255 253 240 / 0.15) 50%, transparent); }
+.shooting { left: 62%; top: 12%; width: 9rem; height: 1.5px; opacity: 0; background: linear-gradient(90deg, transparent, #edf5e2); rotate: 158deg; }
+[data-stars="true"] .shooting { animation: shoot 13s 2s linear infinite; }
+@keyframes shoot { 0%, 91% { opacity: 0; transform: translateX(-16rem); } 93% { opacity: 0.9; } 97%, 100% { opacity: 0; transform: translateX(22rem); } }
+.clouds.is-near { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; visibility: hidden; }
+.cloud { position: absolute; left: 0; top: 0; visibility: hidden; }
+.cloud img { width: 100%; height: auto; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-1.6%); } to { transform: translateX(1.6%); } }
+.disc { left: 0; top: 0; width: clamp(4.5rem, 9vw, 8.5rem); aspect-ratio: 1; margin: calc(clamp(4.5rem, 9vw, 8.5rem) / -2); border-radius: 50%; box-shadow: 3px 6px 14px rgb(18 58 66 / 0.18), inset -2px -2px 0 rgb(18 58 66 / 0.05); }
+.stars { inset: 0; width: 100%; height: 100%; opacity: 0; fill: #edf5e2; }
+.rain { inset: -40% 0 0; opacity: 0; background: repeating-linear-gradient(100deg, transparent 0 46px, rgb(248 248 238 / 0.55) 46px 47px, transparent 47px 83px, rgb(248 248 238 / 0.35) 83px 84px); -webkit-mask: repeating-linear-gradient(8deg, #000 0 34px, transparent 34px 96px); mask: repeating-linear-gradient(8deg, #000 0 34px, transparent 34px 96px); animation: rain 0.9s linear infinite paused; }
+@keyframes rain { to { transform: translate3d(-13.5px, 97px, 0); } }
+.chart { inset: 0; width: 100%; height: 100%; opacity: 0.2; transform-origin: 50% 60%; }
+.chart path { fill: none; stroke: #fbfcf4; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.trail { inset: 0; width: 100%; height: 100%; }
+.trail path { fill: none; stroke: #fbfcf4; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 13; opacity: 0; }
+.is-still .disc { transform: translate(80vw, 16vh); }
+.quick a { padding: 0.45rem 0; color: inherit; text-decoration: none; } @media (hover: hover) { .quick a:hover, .sound:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; } }
+.quick { position: fixed; z-index: 20; right: 2rem; top: 1.5rem; display: flex; flex-direction: column; align-items: flex-end; color: var(--on); font-size: 1rem; line-height: 1.3; }
+@media (max-width: 1179px) { .quick { display: none; } }
+@media (max-width: 760px) { :root { --cloud: 1.7; } .trail path { stroke-width: 2.4; stroke-dasharray: 1 10; } }
+.sound { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: inherit; }
+.sound svg { width: 1.3rem; height: 1rem; overflow: visible; }
+.sound path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; transform: scaleY(0.12); transform-origin: 50% 8px; transition: transform 0.3s; }
+.sound[aria-pressed="true"] path { animation: hum 0.9s ease-in-out infinite alternate; }
+.sound path:nth-child(2) { animation-delay: -0.5s !important; } .sound path:nth-child(3) { animation-delay: -0.2s !important; } .sound path:nth-child(4) { animation-delay: -0.75s !important; }
+@keyframes hum { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+.mark-me { position: relative; }
+.rough-annotation { z-index: -1; }
+
+/* The paper itself is drawn here, behind the words. */
+.paper-canvas { opacity: 0; transition: opacity 0.22s; } [data-mode="paper"] .paper-canvas { opacity: 1; }
+.paper-canvas { position: fixed; z-index: 1; inset: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
+/* No z-index on main itself: the hills sit behind the plane, the words in front. */
+main { position: relative; }
+.caption { z-index: 4 !important; }
+.arrival, .caption, .sheet, .air, .ground, .closing-text, .parked { z-index: 2; }
+
+/* Chapter route */
+.route { position: fixed; z-index: 20; }
+.route a { color: inherit; text-decoration: none; }
+@media (min-width: 1180px) {
+  .route-links, .route-ask, .route-dim { display: none; }
+  .route { --stop: min(2.5rem, 7.4vh); left: 2rem; top: 50%; transform: translateY(-50%); }
+  .route-name, .route-toggle { display: none; }
+  .route nav { position: relative; padding-left: 1.4rem; }
+  .route li { height: var(--stop); display: flex; align-items: center; }
+  .route li a { padding: 0.5rem 0; color: var(--on-soft); font: 360 1rem/1.1 var(--text); line-height: 1.1; transition: color 0.3s; }
+  .route li a[aria-current], .route li a:hover { color: var(--on); }
+  /* Once you are on your way it only names where you are. The rest comes back when you reach for it. */
+  .route li a { transition: color 0.3s, opacity 0.35s; }
+  .route.is-quiet:not(:hover, :focus-within) li a:not([aria-current]) { opacity: 0; }
+  .route.is-quiet nav::before { content: ""; position: absolute; inset: -0.75rem -1.5rem -0.75rem -1rem; z-index: -1; background: color-mix(in srgb, var(--sky) 94%, transparent); opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+  .route.is-quiet:is(:hover, :focus-within) nav::before { opacity: 1; }
+  .route-line { position: absolute; left: 0; top: calc(var(--stop) / 2); bottom: calc(var(--stop) / 2); width: 9px; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, var(--on-soft) 1.6px, transparent 2.1px) 0 calc(var(--stop) / -2) / 9px var(--stop) repeat-y, repeating-linear-gradient(var(--on-soft) 0 2px, transparent 2px 7px) 50% 0 / 1px 100% no-repeat; }
+  .route-line::after { content: ""; position: absolute; left: -6px; top: calc(var(--at, 0) * var(--stop) - 11px); width: 21px; height: 22px; background: var(--on); clip-path: polygon(50% 100%, 100% 0, 56% 18%, 50% 30%, 44% 18%, 0 0); }
+}
+@media (max-width: 1179px) {
+  .route { inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; height: 3.25rem; padding: 0 var(--edge);
+    /* Not fully opaque on purpose: Chrome trims the wrong end of a WebGL canvas under an opaque bar. */
+    background: color-mix(in srgb, var(--sky) 98.5%, transparent); color: var(--on); }
+  .route-name { font: 400 1.25rem/1 var(--serif); padding: 0.7rem 0; }
+  .route-toggle { font-size: 1rem; color: var(--on-soft); padding: 0.7rem 0; }
+  .route-line { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); }
+  .route-line::after { content: ""; position: absolute; inset: 0; background: var(--red); transform: scaleX(calc(var(--at, 0) / 8)); transform-origin: 0 50%; }
+}
+
+/* Sheets. While the canvas is holding the paper, these are only words waiting. */
+.sheet h2 { overflow-wrap: anywhere; }
+.sheet { position: relative; width: var(--sheet); margin-inline: auto; --pad: clamp(1.35rem, 8.5vw, 6.5rem); min-height: calc(var(--sheet) * 1.4142); padding: clamp(3.5rem, 9vw, 7rem) var(--pad) clamp(5rem, 12vw, 9rem); }
+.sheet::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--paper); box-shadow: 3px 5px 9px rgb(12 48 56 / 0.24); opacity: 0; }
+.mark-1 { --m: url(/paper/crease1.webp); --e: url(/paper/crease1-end.webp); }
+.mark-2 { --m: url(/paper/crease2.webp); --e: url(/paper/crease2-end.webp); }
+.mark-3 { --m: url(/paper/crease3.webp); --e: url(/paper/crease3-end.webp); }
+.sheet::before { background-image: var(--e), var(--m), url(/paper/grain.png); background-size: 100% auto, 100% auto, 256px 256px; background-position: 0 100%, 0 0, 0 0; background-repeat: no-repeat, no-repeat, repeat; }
+.sheet.is-landed::before { opacity: 1; }
+.ink { opacity: 0; transition: opacity 0.22s; }
+.is-landed .ink { opacity: 1; transition: opacity 0.3s; }
+/* When the words are already printed on the folding paper, the page takes over unseen. */
+[data-ink] .ink { transition: none; }
+
+/* Empty stretches of sky where the paper does its work. */
+.runway { position: relative; }
+.run-0 { height: 340vh; }
+.run-1 { height: 390vh; }
+.run-1b { height: 115vh; }
+.run-2 { height: 350vh; }
+.run-3 { height: 215vh; }
+.run-4 { height: 105vh; }
+.caption { position: fixed; left: max(var(--edge), calc(50vw - 33rem)); bottom: 37vh; max-width: 7.4em; font: 300 clamp(1.8rem, 3vw, 2.7rem)/1.08 var(--serif); letter-spacing: -0.02em; color: var(--on); opacity: 0; pointer-events: none; }
+@media (min-width: 1180px) { .caption { left: 14rem; } }
+@media (max-width: 1179px) { .caption { bottom: auto; top: 6rem; max-width: 12em; text-wrap: balance; } }
+@media (max-width: 1179px) and (max-height: 520px) { .caption { top: 5rem; max-width: 7em; font-size: 1.6rem; } }
+@media (max-width: 700px) { .run-0 { height: 300vh; } .run-1 { height: 350vh; } .run-2 { height: 310vh; } .run-3 { height: 200vh; } .run-4 { height: 95vh; } }
+
+/* The letter with no choreography. */
+[data-mode="plain"] .runway { height: 7rem; }
+[data-mode="plain"] .run-0 { height: auto; }
+[data-mode="plain"] .caption { display: none; }
+[data-mode="plain"] .leg { height: var(--s8); }
+[data-mode="plain"] .run-1b, [data-mode="plain"] .run-4 { height: var(--s7); }
+[data-mode="plain"] .ink { transition: none; }
+
+/* The name. The mask is the pen. */
+.signature { display: block; overflow: visible; fill: var(--pen); }
+.signature mask path { fill: none; stroke: #fff; stroke-width: 94; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.04; }
+.signature.is-writing mask path { animation: pen 0.3s cubic-bezier(0.4, 0.1, 0.5, 1) both; }
+@keyframes pen { from { stroke-dashoffset: 1.04; } to { stroke-dashoffset: 0; } }
+[data-mode="plain"] .signature g { mask: none; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

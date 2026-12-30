@@ -1,1 +1,9 @@
 /node_modules
+/infinite-canvas/node_modules
+/dist
+/infinite-canvas/dist
+/tools/tmp
+/.firebase
+
+# Full-size originals. The site uses the smaller copies in public/assets/film.
+/public/films

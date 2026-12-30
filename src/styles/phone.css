@@ -1,0 +1,135 @@
+/*
+ * Phones. Not the desktop page made narrow: projects become postcards you can hold,
+ * long rows become things you swipe, and the sky keeps clear of the words.
+ */
+.for-touch, .date-short { display: none; }
+@media (hover: none) and (pointer: coarse) { .for-touch { display: inline; } .for-mouse { display: none; } }
+
+@media (hover: none) {
+  a, button { -webkit-tap-highlight-color: transparent; }
+  .open:active, .send:active, .stub:active, .ticket-in:active, .play:active .play-mark { opacity: 0.78; }
+}
+
+/* The menu button says that it is one. */
+@media (max-width: 1179px) {
+  .route-toggle { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; padding: 0 0 0 1rem; color: var(--on); }
+  .route-toggle { position: relative; z-index: 3; transition: color 0.25s; }
+  .is-open .route-toggle { color: var(--ink); }
+  .route-toggle i { position: relative; width: 1.35rem; height: 0.6rem; }
+  .route-toggle i::before, .route-toggle i::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .route-toggle i::before { top: 0; } .route-toggle i::after { bottom: 0; }
+  .is-open .route-toggle i::before { transform: translateY(0.253rem) rotate(45deg); } .is-open .route-toggle i::after { transform: translateY(-0.253rem) rotate(-45deg); }
+}
+
+/* The menu: a slip of airmail paper at the right edge, with the route the plane is on. */
+@media (max-width: 1179px) {
+  html:has(.route.is-open) { overflow: hidden; }
+  .route-dim { position: fixed; inset: 0; height: 100lvh; z-index: 1; background: rgb(14 38 34 / 0.42); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; touch-action: none; }
+  .is-open .route-dim { opacity: 1; visibility: visible; transition: opacity 0.3s; }
+
+  .route nav {
+    --stop: clamp(2.5rem, calc((100svh - 15.5rem) / 9), 3.35rem); --rail: 2.35rem;
+    position: fixed; z-index: 2; top: 0; right: 0; height: 100vh; height: 100dvh; width: min(84vw, 21.5rem);
+    display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none;
+    padding: 0 var(--edge) max(1rem, env(safe-area-inset-bottom)) 0;
+    color: var(--ink); background: url(/paper/grain.png) var(--paper); box-shadow: -18px 0 44px -18px rgb(12 38 34 / 0.55);
+    transform: translateX(calc(100% + 3rem)); visibility: hidden; transition: transform 0.3s cubic-bezier(0.5, 0, 0.8, 0.4), visibility 0s 0.3s;
+  }
+  .route.is-open nav { transform: none; visibility: visible; transition: transform 0.42s cubic-bezier(0.2, 0.85, 0.25, 1); }
+  .route nav::before { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: max(100%, 48rem); background: repeating-linear-gradient(-52deg, #2f7650 0 20px, transparent 20px 34px, #8fc1d3 34px 54px, transparent 54px 68px); }
+  .route-ask { flex: none; height: 3.25rem; padding: 1.05rem 0 0 var(--rail); font-size: 1.45rem; }
+
+  .route ol { position: relative; flex: none; margin-top: 0.6rem; }
+  .route li { position: relative; }
+  .route li a { display: flex; align-items: center; height: var(--stop); padding-left: calc(var(--rail) + 1.9rem); font: 300 clamp(1.4rem, calc(var(--stop) * 0.52), 1.65rem)/1 var(--serif); }
+  .route li a:active { background: rgb(20 53 39 / 0.06); }
+  .route li a[aria-current] { font-weight: 400; color: var(--red); }
+  /* Dashes still to fly, a drawn line where you have been, and the plane between them. */
+  .route ol::before, .route ol::after { content: ""; position: absolute; left: var(--rail); pointer-events: none; }
+  .route ol::before { top: calc(var(--stop) / 2); height: calc(8 * var(--stop)); width: 1.5px; background: linear-gradient(var(--green), var(--green)) 0 0 / 100% calc(var(--at, 0) / 8 * 100%) no-repeat, repeating-linear-gradient(rgb(20 53 39 / 0.42) 0 3px, transparent 3px 8px); }
+  .route li::before { content: ""; position: absolute; z-index: 1; left: calc(var(--rail) - 4px); top: calc(50% - 4.75px); width: 9.5px; height: 9.5px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--soft); }
+  .route li.is-past::before { background: var(--green); border-color: var(--green); }
+  .route li:has([aria-current])::before { background: var(--green); border-color: var(--green); }
+  .route ol::after { z-index: 2; top: calc((var(--at, 0) + 0.5) * var(--stop) - 12px); width: 22px; height: 24px; margin-left: -10px; background: var(--red); clip-path: polygon(50% 100%, 100% 0, 56% 18%, 50% 30%, 44% 18%, 0 0); }
+  .route.is-open ol::after { animation: along 0.75s 0.12s cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
+
+  .route-links { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 0.5rem; margin: auto 0 0 1.35rem; padding-top: 1rem; }
+  .route-links > * { display: flex; align-items: center; min-height: 2.75rem; grid-column: span 2; }
+  .route-links a:nth-child(-n + 2) { grid-column: span 3; justify-content: center; min-height: 3rem; margin-bottom: 0.35rem; border: 1px solid var(--ink); white-space: nowrap; }
+  .route .route-links a:nth-child(1) { background: var(--ink); color: var(--paper); }
+  .route-links a:nth-child(n + 3) { padding-left: 0.15rem; text-decoration: underline; text-decoration-color: rgb(20 53 39 / 0.4); text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+  .route-links .sound { order: 2; grid-column: 1 / -1; padding-left: 0.15rem; border-top: 1px solid var(--line); min-height: 3rem; margin-top: 0.25rem; }
+}
+@media (max-width: 1179px) and (max-height: 600px) { .route-links { padding-top: 0.5rem; } .route-links a:nth-child(-n + 2) { font-size: 1rem; min-height: 2.75rem; } .route-links .sound { margin: 0; min-height: 2.75rem; } .route ol { margin-top: 0; } .route nav { padding-bottom: max(0.25rem, env(safe-area-inset-bottom)); } }
+@keyframes along { from { top: calc(0.5 * var(--stop) - 12px); opacity: 0; } }
+/* On its side there is width to spare and no height, so the links go beside the stops. */
+@media (max-width: 1179px) and (max-height: 520px) {
+  .route nav { width: min(94vw, 36rem); display: grid; grid-template: auto 1fr / 1.15fr 1fr; column-gap: 1rem; }
+  .route-ask { grid-area: 1 / 1; } .route ol { grid-area: 2 / 1; margin: 0 0 1rem; } .route-links { grid-area: 2 / 2; margin: 0.6rem 0 0; align-content: start; position: sticky; top: 3.85rem; }
+}
+
+@media (max-width: 760px) {
+  /* Stars stay near the top, where they are not mistaken for commas. */
+  .stars { height: 42%; } .stars circle { opacity: 0.5; }
+
+  /* The envelope */
+  .arrival { padding-top: clamp(4.75rem, 14svh, 8rem); }
+  .arrival h1 { font-size: clamp(2.7rem, 14vw, 3.7rem); line-height: 0.98; max-width: 7.2em; }
+
+  /* The letter */
+  .date-long { display: none; } .date-short { display: inline; }
+  .letterhead { font-size: 0.975rem; flex-wrap: nowrap; gap: 0.75rem; } .letterhead > * { white-space: nowrap; }
+  .letterhead svg { width: 1.05rem; height: 1.05rem; margin-right: 0.4rem; } .letterhead .hand { font-size: 1.05rem; }
+  .portrait { width: 11.75rem; margin-top: 1.25rem; }
+  .portrait .hand { position: absolute; right: calc(100% + 0.9rem); bottom: 1.4rem; width: 5.4rem; padding: 0; white-space: normal; text-align: right; font-size: 1.3rem; line-height: 1.25; rotate: -9deg; }
+  .intro .lead { margin-top: var(--s4); }
+
+  /* Projects: postcards */
+  #work > .air-head { padding-top: 14vh; padding-bottom: 7vh; }
+  .leg { height: 42vh; }
+
+  /* A project, opened. These have to win over the column each one has on a desk. */
+  .detail-head > *, .detail-body > *, .leaf-in > *, .mech > *, .more > figure { grid-column: 1 !important; }
+  .detail-in { padding-top: clamp(2.25rem, 7vh, 4rem); } .detail-head p { padding-bottom: 0; }
+
+  /* Experience and rules: the same words, less scrolling */
+  .sheet:has(.log) { padding-bottom: clamp(5rem, 15vh, 8.5rem); }
+  .role { padding-block: 2.5rem; } .roles { margin-top: var(--s5); }
+  .role-more { gap: 1.35rem; margin-top: 1.5rem; } .role-about { margin-top: 1rem; }
+  .habits { gap: 3rem; margin-top: 3.25rem; } .habits p { margin-top: 0.6rem; }
+
+  /* Rows to swipe. The next one always shows its edge. */
+  .detail .reels { display: flex; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .detail .reels::-webkit-scrollbar { display: none; }
+  .detail .reels { gap: 0.9rem; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); scroll-padding-inline: var(--edge); } .detail .reels > * { flex: 0 0 min(80vw, 21rem); scroll-snap-align: start; }
+  .stubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 2.5rem; } .stubs p { grid-column: 1 / -1; margin-bottom: 0.25rem; } .stub { min-width: 0; padding: 1rem 0.5rem 1.05rem 1.15rem; } .stub b { font-size: 1.1rem; overflow-wrap: anywhere; }
+
+
+  /* Writing back */
+  .closing { padding-top: clamp(5rem, 13svh, 7.5rem); padding-bottom: 16.5rem; } /* the house never climbs into the words */
+  .closing-mail a { margin-right: 0.6rem; } .closing-mail button { margin-left: 0; }
+  .closing .links .link, .closing-mail .link { padding-block: 0.6rem; background-position: 0 calc(100% - 0.55rem); }
+  .reply { padding: var(--s3) 0 3.5rem; row-gap: 1.75rem; } .reply-side p { max-width: none; margin-top: 0.75rem; }
+  .letter { rotate: none; margin-inline: 0; } .letter textarea { min-height: calc(4 * var(--row)); }
+  .reply-end { margin-top: 1.75rem; } .letter .send { flex: 1 0 100%; padding-block: 1.15rem; text-align: center; } .reply-end p:empty { display: none; }
+}
+
+@media (max-width: 374px) {
+  .closing-mail { font-size: 1rem; }
+  .letterhead { font-size: 0.875rem; } .letterhead .hand { font-size: 0.95rem; }
+  .portrait { width: 10.25rem; } .portrait .hand { width: 4.9rem; font-size: 1.2rem; right: calc(100% + 0.6rem); }
+  .stub b { font-size: 1rem; }
+}
+
+/* Small tablets, and phones on their side: the words stop where the portrait starts. */
+@media (min-width: 761px) and (max-width: 1000px) { .intro .lead { max-width: calc(100% - 17.5rem); } }
+
+/* Fingers need a little more to aim at than a mouse does. */
+@media (pointer: coarse) {
+  button.link, .hack-links .link, .short .link, .closing-mail .link { padding-block: 0.6rem; min-height: 2.75rem; background-position: 0 calc(100% - 0.55rem); }
+}
+@media (max-width: 340px) { .letterhead { flex-wrap: wrap; font-size: 0.9375rem; } .margin .clipped-card { padding-inline: 0.35rem; gap: 0.35rem; font-size: 1.15rem; } .margin .clipped img { width: 2.1rem; } .short h2 { font-size: 2.6rem; } .postcard-stamp { width: 4.8rem; } }
+.route-name, .route-toggle { white-space: nowrap; }
+@media (max-width: 340px) { .route-name { font-size: 1.1rem; } .route-toggle { font-size: 0.9375rem; } }
+@media (max-width: 300px) { .portrait .hand { display: none; } }
+@media (max-width: 760px) and (max-height: 520px) { .arrival { padding-top: 3.9rem; } .arrival h1 { font-size: 1.8rem; max-width: none; } .outing .pass { width: min(80%, 22rem); } .outing a { height: 13rem; } }

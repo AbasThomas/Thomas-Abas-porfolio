@@ -1,0 +1,45 @@
+/* The short version: a postcard, and the things that came with it, on a pale sky */
+.short { background: linear-gradient(#c6e0e8, #e9f2e4 60rem, #f8f8ee 110rem) #f8f8ee; --on: var(--ink); --sky: var(--paper); }
+.short .detail-bar { background: #c6e0e8; border-color: rgb(20 53 39 / 0.14); }
+.short-in { width: min(73.75rem, calc(100vw - 2 * var(--edge))); margin-inline: auto; padding: clamp(2rem, 6vh, 4rem) 0 var(--s6); }
+
+.postcard { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); padding: clamp(2rem, 4.2vw, 3.6rem); background: #fbfbf3 url(/paper/grain.png); box-shadow: 0 1px 1px rgb(12 48 56 / 0.2), 0 34px 60px -30px rgb(12 48 56 / 0.6); rotate: -0.7deg; animation: dealt 0.8s cubic-bezier(0.2, 0.85, 0.25, 1.08) backwards; }
+@keyframes dealt { from { opacity: 0; transform: translateY(70px) rotate(5deg); } }
+.postcard::before { content: ""; position: absolute; inset: 0; border: 12px solid; border-image: repeating-linear-gradient(-52deg, #2f7650 0 22px, #fbfbf3 22px 40px, #8fc1d3 40px 62px, #fbfbf3 62px 80px) 12; pointer-events: none; }
+.postcard-says { padding-right: clamp(1.5rem, 4vw, 3.5rem); border-right: 1px solid rgb(20 53 39 / 0.3); display: flex; flex-direction: column; justify-content: space-between; }
+.short h2 { font: 300 clamp(3.4rem, 7.6vw, 6.6rem)/0.92 var(--serif); letter-spacing: -0.038em; margin-left: -0.03em; }
+.postcard .lead { max-width: 27rem; margin-top: var(--s3); font-size: clamp(1.25rem, 1.9vw, 1.55rem); }
+.postcard-do { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem var(--s3); margin-top: var(--s5); }
+.postcard-to { position: relative; padding-left: clamp(1.5rem, 4vw, 3.5rem); display: flex; flex-direction: column; justify-content: flex-end; min-height: 25rem; }
+.postcard-stamp { position: absolute; right: 0; top: 0; width: 8rem; height: auto; rotate: 2.5deg; box-shadow: 0 2px 5px rgb(12 48 56 / 0.25); }
+.cancel { position: absolute; z-index: 1; right: 4.4rem; top: 2.8rem; width: 13.5rem; rotate: -7deg; fill: none; stroke: #1f3f52; stroke-width: 1.8; opacity: 0.5; animation: thump 0.3s 0.75s cubic-bezier(0.5, 0, 0.9, 0.5) backwards; }
+@keyframes thump { from { opacity: 0; scale: 1.7; } }
+.postcard-to ul { font-size: 1.4rem; line-height: 1.25; } .postcard-to li { padding: 1.1rem 0 0.45rem; border-bottom: 1px solid rgb(31 63 82 / 0.38); } .postcard-to b { display: block; font-weight: 400; font-size: 1.65rem; } .postcard-to a { color: inherit; text-decoration: none; }
+
+.short section { padding-top: var(--s7); } .short h3 { font: 300 clamp(2rem, 3.6vw, 3rem)/1 var(--serif); letter-spacing: -0.028em; }
+.short-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); margin-bottom: var(--s4); }
+.snaps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s5) var(--gutter); } .snaps li { grid-column: span 3; } .snaps li:nth-child(-n + 3) { grid-column: span 4; }
+.snaps button { display: block; width: 100%; } .snap { display: block; padding: 8px 8px 0; background: #fdfdf6; box-shadow: 0 1px 1px rgb(12 48 56 / 0.18), 0 16px 26px -14px rgb(12 48 56 / 0.5); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.15); } .snap::after { content: ""; display: block; height: 8px; background: var(--tone); margin: 0 -8px; margin-top: 8px; }
+.snap img { width: 100%; height: auto; aspect-ratio: 1.8; object-fit: cover; } .is-oracle .snap img { object-position: 0 50%; } .is-snapid .snap img { object-position: 0 50%; }
+.snaps b { display: block; margin-top: 1.1rem; font: 300 clamp(1.45rem, 2.1vw, 1.85rem)/1.1 var(--serif); letter-spacing: -0.02em; } .snaps button > span:last-child { display: block; margin-top: 0.35rem; color: var(--soft); font-size: 1.0625rem; line-height: 1.4; }
+@media (hover: hover) { .snaps button:hover .snap { transform: translateY(-8px) rotate(-1.2deg); } }
+
+.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); } .post-card { height: 7.6rem; display: flex; align-items: center; } .post-card > b { font: 300 2.1rem/1 var(--serif); letter-spacing: -0.025em; } .post-card .clipped { scale: 1.12; transform-origin: 0 50%; }
+.posts h4 { font: 300 1.4rem/1.25 var(--serif); letter-spacing: -0.01em; } .posts p { margin-top: 0.35rem; color: var(--soft); }
+.short-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2.5rem, 6vw, 5.5rem); }
+.results li { display: grid; padding: 1.1rem 0; border-top: 1px solid var(--line); justify-items: start; } .results b { font: 300 clamp(1.5rem, 2.3vw, 1.95rem)/1.1 var(--serif); letter-spacing: -0.02em; color: var(--red); } .results .link { margin-top: 0.35rem; } .results span { color: var(--soft); font-size: 1rem; }
+.short-tools div { padding: 1.1rem 0; border-top: 1px solid var(--line); } .short-tools dt { font: 300 1.3rem/1.2 var(--serif); } .short-tools dd { margin: 0.25rem 0 0; color: var(--soft); line-height: 1.45; }
+.short .ticket { margin-top: var(--s7); }
+.short footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3); margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) { .snaps li, .snaps li:nth-child(-n + 3) { grid-column: span 6; } .snaps li:first-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .postcard { grid-template-columns: minmax(0, 1fr); padding: 2.4rem 1.75rem 2rem; } .postcard-says { padding: 0; border: 0; } .short h2 { font-size: clamp(3.2rem, 17vw, 4.6rem); max-width: 60%; }
+  .postcard-do { margin-top: var(--s4); } .postcard-do .send { flex: 1 0 100%; text-align: center; }
+  .postcard-to { position: static; min-height: 0; padding: 0; margin-top: 1rem; } .postcard-stamp { width: 6rem; right: 1.6rem; top: 2.1rem; } .cancel { width: 7rem; right: 0.6rem; top: 7.6rem; }
+  .snaps { gap: 2rem 1rem; } .snaps b { margin-top: 0.8rem; } .snaps button > span:last-child { font-size: 1rem; }
+  .posts, .short-pair { grid-template-columns: minmax(0, 1fr); } .posts { gap: var(--s4); } .post-card { height: 6.8rem; }
+  .post-card:has(> b) { height: auto; margin-bottom: 0.6rem; }
+  .role-card:empty { display: none; } .role-card { position: static; margin: 0.4rem 0 1.6rem; grid-column: 1 / -1; } .margin .clipped-card { width: 100%; padding-inline: 0.6rem; font-size: 1.3rem; } .margin .clipped { display: block; } .margin .clipped img { width: 2.6rem; } .margin .clipped.is-afristay img { width: 7.6rem; max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .postcard, .cancel { animation: none; } }

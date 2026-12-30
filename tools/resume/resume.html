@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- The résumé on the site. Edit this, open it in Chrome, print to PDF (A4, no margins, no headers), and save it over public/Thomas Resume.pdf. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thomas Abasienyene, Software Engineer</title>
+<style>
+  @font-face { font-family: Fraunces; src: url(../../src/fonts/fraunces-display.woff2); }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 210mm; padding: 12.5mm 16mm 10mm; font: 11pt/1.29 Carlito, Calibri, Arial, sans-serif; color: #1a211e; font-variant-ligatures: none; }
+  a { color: inherit; text-decoration: none; }
+  header { border-bottom: 1.4pt solid #2f7650; padding-bottom: 7pt; }
+  h1 { font: 25pt/1 Fraunces, Georgia, serif; letter-spacing: -0.015em; color: #143527; }
+  .role { font-size: 12.5pt; color: #2f7650; margin: 3pt 0 5pt; }
+  .contact span + span::before { content: "|"; color: #9aa9a1; margin: 0 6pt; }
+  h2 { font: 13.5pt/1 Fraunces, Georgia, serif; color: #143527; margin: 10.5pt 0 4.5pt; }
+  .line { display: flex; justify-content: space-between; gap: 12pt; } .line span:last-child { white-space: nowrap; color: #46564e; }
+  .item + .item { margin-top: 5pt; }
+  ul { list-style: none; } li { position: relative; padding-left: 10pt; } li::before { content: "•"; position: absolute; left: 0; color: #2f7650; }
+  .skills p { padding-left: 74pt; text-indent: -74pt; } .skills b { display: inline-block; width: 74pt; text-indent: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Thomas Abasienyene</h1>
+  <p class="role">Software Engineer, frontend and full-stack</p>
+  <p class="contact"><span>Nigeria</span><span><a href="tel:+2349064922679">+234 906 492 2679</a></span><span><a href="mailto:abasienyenethomas2@gmail.com">abasienyenethomas2@gmail.com</a></span></p>
+  <p class="contact"><span><a href="https://thomasabas.cv">thomasabas.cv</a></span><span><a href="https://github.com/AbasThomas">github.com/AbasThomas</a></span><span><a href="https://www.linkedin.com/in/thomas-abasienyene-791092428/">linkedin.com/in/thomas-abasienyene-791092428</a></span></p>
+</header>
+
+<h2>Summary</h2>
+<p>Software engineer who takes products from idea to live: web apps, mobile apps, developer tools and the APIs behind them. Strongest in TypeScript, React, Next.js and NestJS, and comfortable in Java, Python and Flutter. Now at pxxl.app, with a growing focus on cloud and multi-agent AI systems.</p>
+
+<h2>Experience</h2>
+<div class="item">
+  <p class="line"><span><b>Frontend Developer</b>, pxxl.app</span><span>2026 – Present</span></p>
+  <ul><li>Build the frontend of a cloud platform where people deploy apps, databases and domains.</li></ul>
+</div>
+<div class="item">
+  <p class="line"><span><b>Developer and Social Media Manager</b>, AfriStay Global</span><span>2026 – Present</span></p>
+  <ul><li>Develop the website for a hotel booking platform covering Africa, and run the company’s social media.</li></ul>
+</div>
+<div class="item">
+  <p class="line"><span><b>Frontend Engineer</b>, Alte By Greene</span><span>2024 – 2025</span></p>
+  <ul><li>Built responsive, accessible React components and turned finished designs into fast, working pages, alongside designers and backend developers.</li></ul>
+</div>
+
+<h2>Projects</h2>
+<div class="item">
+  <p class="line"><span><b>ORACLE</b>, multi-agent decision platform (Next.js, NestJS, PostgreSQL)</span><span><a href="https://oracle.thomasabas.cv">oracle.thomasabas.cv</a></span></p>
+  <ul>
+    <li>Built a system of seven AI agents that investigate, debate and rule on a decision, with 90+ automated tests.</li>
+    <li>Made results repeatable by moving all calculations out of the models and into a deterministic engine, and kept it running through provider limits with automatic failover across Gemini, Groq and Hugging Face.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="line"><span><b>Envvy</b>, encrypted version control for .env files (Next.js, Prisma, PostgreSQL)</span><span><a href="https://envvy.vercel.app">envvy.vercel.app</a></span></p>
+  <ul>
+    <li>Built the web app, 35 API routes and a Git-style command line tool, with AES-256-GCM encryption, version history, one-command rollback and four access levels.</li>
+    <li>Added Paystack subscription billing, Sentry monitoring and a GitHub Actions pipeline.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="line"><span><b>TimeShift</b>, time simulation for testing (TypeScript, NestJS, Next.js)</span><span><a href="https://github.com/AbasThomas/timeshift">github.com/AbasThomas/timeshift</a></span></p>
+  <ul><li>Built an SDK, CLI, REST API and dashboard that run months of billing events and outages in moments, with seeded faults so any failure can be replayed exactly.</li></ul>
+</div>
+<div class="item">
+  <p class="line"><span><b>SnapID</b>, bulk passport photo processor (Python, OpenCV, Node.js)</span><span><a href="https://snapid.thomasabas.cv">snapid.thomasabas.cv</a></span></p>
+  <ul><li>Built an image pipeline that finds, straightens and cleans passport photos from pictures of paper forms. The public version runs entirely in the browser, so no photo is ever uploaded.</li></ul>
+</div>
+<div class="item">
+  <p><b>Mobile:</b> PennyPal, a student money app with an AI assistant (Flutter, Firebase); Passmark, exam prep with timed tests and live scoring (Next.js, Flutter).</p>
+</div>
+
+<h2>Hackathons and leadership</h2>
+<ul>
+  <li><b>3rd place, and Best UI and Interface:</b> university hackathon, 2026, for Unibridge, a virtual campus.</li>
+  <li><b>Honourable mention:</b> Techwiz by Aptech, 2025, among 6,000+ participants, for Campus Connect.</li>
+  <li>Led technical teams of 4 to 16 people, and led hackathons.</li>
+</ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages</b>TypeScript, JavaScript, Java, Python, C#, C</p>
+  <p><b>Frontend</b>React, Next.js, Angular, React Native, Flutter, Tailwind CSS, GSAP, Three.js</p>
+  <p><b>Backend</b>Node.js, NestJS, Spring Boot, Django, PostgreSQL, MySQL, MongoDB, Supabase, Firebase</p>
+  <p><b>Tools</b>Git, Docker, GitHub Actions, Vercel, REST APIs, Jest, Cypress, Postman, Figma</p>
+</div>
+
+<h2>Education</h2>
+<p class="line"><span><b>Diploma in Software Engineering</b> (full-stack development), Aptech Learning, Nigeria</span><span>2024 – 2026</span></p>
+</body>
+</html>
