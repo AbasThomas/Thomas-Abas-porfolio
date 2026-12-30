@@ -282,7 +282,7 @@ export const films = [
     title: "The future isn’t one", project: "ORACLE", length: "92 seconds", kind: "Launch film", sound: "Sound and subtitles",
     about: "Made for ORACLE’s hackathon submission. The whole thing is code: a web page whose picture depends only on which second you ask for.",
     src: "/assets/film/oracle.mp4", captions: "/assets/film/oracle.vtt", poster: "/assets/film/oracle.webp",
-    strip: reel("oracle", [4, 13, 22, 31, 40, 49, 58, 67, 76, 86]),
+    strip: reel("oracle", [5, 7.4, 13, 35, 43, 53, 67, 73, 81]),
   },
   {
     title: "One Piece of Chalk", project: "", length: "101 seconds", kind: "Short film", sound: "Sound, words on screen", tall: true,

@@ -1,13 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Audience from "../components/Audience";
 import FilmPlayer from "../components/FilmPlayer";
-import Strip from "../components/Strip";
 import { channels, films } from "../data/letter";
 import { fade } from "../fade";
+import Blackboard from "../sets/Blackboard";
+import Calendar from "../sets/Calendar";
+import Darkroom from "../sets/Darkroom";
+import Futures from "../sets/Futures";
+import TearOff from "../sets/TearOff";
+import Wheel from "../sets/Wheel";
 import { sound } from "../sound";
 
 const Arrow = ({ back }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={back ? "M20 12H4M10 5L3.5 12L10 19" : "M4 12H20M14 5L20.5 12L14 19"} /></svg>;
 const COUNT = 1650; // how long the leader runs, in ms; scenes.css has the same number
+
+// The set each film left standing behind the screen, by title. The teaser is in the darkroom with its film.
+const titled = (t) => films.find((f) => f.title === t);
+const sets = [["Eleven Seconds", Darkroom], ["One Piece of Chalk", Blackboard], ["It happens in 31 days", Calendar], ["The Beginning", TearOff], ["The future isn’t one", Futures], ["Introducing TimeShift", Wheel]];
 
 /** The numbers before the picture. */
 const Leader = () => (
@@ -63,14 +72,24 @@ export default function Films() {
   return (
     <section id="films" className="air" data-air="3" data-time="3.62" aria-labelledby="films-title">
       <header className="wrap air-head">
-        <h2 id="films-title">Films</h2>
-        <p className="lead">It&rsquo;s dark enough now. Take a seat, and the paper will be the screen.</p>
+        <div className="marquee">
+          <i className="bulbs" aria-hidden="true" /><i className="bulbs is-odd" aria-hidden="true" />
+          <h2 id="films-title">Films</h2>
+          <p className="lead">It&rsquo;s dark enough now. Take a seat, and the paper will be the screen.</p>
+          <p className="marquee-now"><span>Opening with</span> {films[0].title}</p>
+        </div>
       </header>
       {/* `is-lit` on this element belongs to the stage, so React must leave its class alone. */}
       <div className="cinema" data-rolling={rolling || undefined} data-cinema ref={house}>
         <div className="cinema-in">
           <i className="beam" aria-hidden="true" />
+          <svg className="valance" viewBox="0 0 1600 90" preserveAspectRatio="none" aria-hidden="true">
+            <path d={`M0 0H1600V46${Array.from({ length: 10 }, (_, i) => `Q${1520 - i * 160} 104 ${1440 - i * 160} 46`).join("")}Z`} />
+            <path className="is-trim" d={`M1600 46${Array.from({ length: 10 }, (_, i) => `Q${1520 - i * 160} 104 ${1440 - i * 160} 46`).join("")}`} />
+          </svg>
+          <i className="boards" aria-hidden="true" />
           <div className="cinema-screen" data-screen tabIndex={-1} role="group" aria-label="Now showing">
+            <i className="drape" aria-hidden="true" /><i className="drape is-right" aria-hidden="true" />
             <div className="cinema-film" key={take}>
               <FilmPlayer film={film} from={from} wait={COUNT} onRoll={roll} />
               {from !== null && <Leader />}
@@ -92,21 +111,12 @@ export default function Films() {
           <Audience />
         </div>
       </div>
-      <div className="cutting-room">
+      <div className="backlot">
         <header className="wrap">
-          <h3>The cutting room</h3>
-          <p className="lead">Every frame is a way in. Press one, and the film starts from there.</p>
+          <h3>Behind the screen</h3>
+          <p className="lead">Every film left its set standing. Press any picture to start it there. And do touch things.</p>
         </header>
-        {films.map((f, i) => (
-          <article key={f.title} className={`take ${i ? "" : "is-feature"}`} aria-labelledby={`take-${i}`}>
-            <div className="wrap take-words">
-              <h4 id={`take-${i}`}>{f.title}</h4>
-              <p>{f.about}</p>
-              <span>{f.kind}{f.project && ` for ${f.project}`}, {f.length}</span>
-            </div>
-            <Strip film={f} backwards={i % 2 === 1} onFrame={show} />
-          </article>
-        ))}
+        {sets.map(([title, Set], i) => <Set key={title} id={`set-${i}`} film={titled(title)} teaser={titled("Eleven Seconds, the teaser")} show={show} />)}
         <div className="wrap stubs">
           <p>For shorter things, look here.</p>
           {channels.map((c) => (

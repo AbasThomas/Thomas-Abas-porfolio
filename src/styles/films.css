@@ -1,11 +1,21 @@
 /* The cinema when a film is running: lights down, the room lit by the picture, and everybody sits up. */
 .cinema { --glow: rgb(40 52 58); }
-.cinema-screen { transition: box-shadow 0.9s; box-shadow: 0 0 0 0 transparent, 0 0 0 0 rgb(3 8 12 / 0); }
-.cinema[data-rolling] .cinema-screen { box-shadow: 0 0 150px 26px var(--glow), 0 0 0 200vmax rgb(3 8 12 / 0.9); transition: box-shadow 0.35s linear; }
-.cinema-screen { z-index: 1; } .cinema-foot { z-index: 2; transition: opacity 0.6s !important; } .cinema[data-rolling] .cinema-foot { opacity: 0.0; } .cinema[data-rolling] .cinema-foot:is(:hover, :focus-within) { opacity: 1; }
+/* The wall is one enormous shadow, so the paper (which is drawn behind the page) shows through the middle. */
+.cinema-screen::before, .cinema-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.cinema-screen::before { box-shadow: 0 0 90px 20px rgb(255 214 150 / 0.2), 0 0 0 200vmax #24161b; opacity: var(--lit); }
+.cinema-screen::after { z-index: 1; opacity: 0; box-shadow: 0 0 150px 26px var(--glow), 0 0 0 200vmax rgb(3 6 9 / 0.86); transition: opacity 0.9s, box-shadow 0.35s linear; } .cinema[data-rolling] .cinema-screen::after { opacity: 1; }
+.cinema-screen > :is(.cinema-film, .cinema-title) { position: relative; z-index: 2; }
+/* Paper curtains, folded rather than sewn */
+.cinema-screen > .drape { position: absolute; z-index: 0; top: -60vh; height: 220vh; right: calc(100% + 1.5rem); width: 70vw; opacity: 1; visibility: visible !important; transform: translateX(calc((1 - var(--lit)) * -70vw));
+  background: linear-gradient(90deg, transparent calc(100% - 9px), #d9a354 0), linear-gradient(90deg, rgb(18 6 8 / 0.55), transparent 60%), repeating-linear-gradient(90deg, #7d2f26 0 1.3rem, #9a4030 1.3rem 2.1rem, #64231e 2.1rem 2.9rem, #8a3629 2.9rem 4.2rem); background-position: 100% 0; box-shadow: 14px 0 26px -8px rgb(0 0 0 / 0.55); }
+.cinema-screen > .drape.is-right { right: auto; left: calc(100% + 1.5rem); transform: translateX(calc((1 - var(--lit)) * 70vw)) scaleX(-1); }
+.valance { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; max-width: none; height: clamp(2.6rem, 9vh, 5.2rem); fill: #7d2f26; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.4)); translate: 0 calc((var(--lit) - 1) * 115%); transition: filter 0.8s; } .valance .is-trim { fill: none; stroke: #d9a354; stroke-width: 7; vector-effect: non-scaling-stroke; }
+.boards { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 9.4rem; translate: 0 calc((1 - var(--lit)) * 105%); background: radial-gradient(ellipse 34px 26px at 50% 0, rgb(255 226 160 / 0.95), rgb(255 200 120 / 0.28) 55%, transparent 72%) 0 -4px / 7.5rem 40px repeat-x, linear-gradient(rgb(255 205 130 / 0.2), transparent 55%), repeating-linear-gradient(90deg, #4a2a20 0 6.4rem, #3f231b 6.4rem 6.55rem); border-top: 5px solid #d9a354; transition: filter 0.8s; }
+.cinema[data-rolling] :is(.valance, .boards) { filter: brightness(0.16); } .cinema-in .beam { z-index: 1; opacity: calc(var(--lit) * 0.55); }
+.cinema-screen { z-index: 1; } .cinema-foot { z-index: 3; color: #f8f0dc; transition: opacity 0.6s !important; } .cinema[data-rolling] .cinema-foot { opacity: 0.0; } .cinema[data-rolling] .cinema-foot:is(:hover, :focus-within) { opacity: 1; }
 html[data-rolling] :is(.route, .quick) { opacity: 0; transition: opacity 0.8s; } html[data-rolling] :is(.route, .quick):is(:hover, :focus-within) { opacity: 1; } :is(.route, .quick) { transition: opacity 0.5s; }
-.audience { position: absolute; z-index: 3; left: 0; bottom: 0; width: 100%; height: clamp(5rem, 17vh, 10.5rem); pointer-events: none; translate: 0 62%; opacity: var(--lit); transition: translate 1.3s cubic-bezier(0.25, 0.9, 0.3, 1); } .cinema[data-rolling] .audience { translate: 0 6%; }
-.audience .is-back { fill: #15303f; } .audience .is-front { fill: #0c1f2a; transition: fill 0.6s; } .cinema[data-rolling] .audience .is-back { fill: color-mix(in srgb, var(--glow) 24%, #04090d); } .cinema[data-rolling] .audience .is-front { fill: #03070a; } .audience .is-back { transition: fill 0.5s; }
+.audience { position: absolute; z-index: 4; left: 0; bottom: 0; width: 100%; height: clamp(5rem, 17vh, 10.5rem); pointer-events: none; translate: 0 62%; opacity: var(--lit); transition: translate 1.3s cubic-bezier(0.25, 0.9, 0.3, 1); } .cinema[data-rolling] .audience { translate: 0 6%; }
+.audience .is-back { fill: #2c1512; } .audience .is-front { fill: #170a0a; transition: fill 0.6s; } .cinema[data-rolling] .audience .is-back { fill: color-mix(in srgb, var(--glow) 24%, #04090d); } .cinema[data-rolling] .audience .is-front { fill: #03070a; } .audience .is-back { transition: fill 0.5s; }
 .his-hat { fill: #2f7650; } .his-band { fill: #143527; } .cinema[data-rolling] .his-hat { fill: #1d4c34; }
 .sitter { animation: lean 8s ease-in-out infinite alternate; animation-play-state: paused; } .is-lit .sitter { animation-play-state: running; }
 @keyframes lean { 0%, 35% { transform: none; } 55% { transform: translate(5px, 2px) rotate(3deg); } 80%, 100% { transform: translate(-4px, 1px) rotate(-2.5deg); } }
@@ -18,38 +28,21 @@ html[data-rolling] :is(.route, .quick) { opacity: 0; transition: opacity 0.8s; }
 @property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes sweep-round { to { --sweep: 360deg; } } @keyframes number { 0% { opacity: 1; } 100% { opacity: 0; } } @keyframes leader-out { 0%, 99% { visibility: visible; } 100% { visibility: hidden; } }
 
-/* The cutting room: every film, laid out on the light */
-.cutting-room { padding-top: var(--s8); overflow-x: clip; }
-.cutting-room > header { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--s6); } .cutting-room h3 { grid-column: 1 / span 7; font: 300 clamp(2.8rem, 6.2vw, 5.4rem)/0.96 var(--serif); letter-spacing: -0.032em; } .cutting-room .lead { grid-column: 8 / -1; }
-.take + .take { margin-top: var(--s6); }
-.take-words { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; margin-bottom: 1.4rem; } .take-words h4 { grid-column: 1 / span 5; font: 300 clamp(1.7rem, 3vw, 2.6rem)/1.04 var(--serif); letter-spacing: -0.024em; } .take-words h4 { grid-row: 1 / span 2; } .take-words p { grid-column: 6 / -1; max-width: 33rem; line-height: 1.45; } .take-words span { grid-column: 6 / -1; margin-top: 0.3rem; color: var(--on-soft); font-size: 1rem; line-height: 1.4; }
-.is-feature h4 { font-size: clamp(2.3rem, 4.6vw, 4rem); }
-.run { overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 1.1rem; margin-block: -1.1rem; cursor: grab; } .run::-webkit-scrollbar { display: none; } .run.is-pulled { cursor: grabbing; } .run.is-pulled .cell { pointer-events: none; }
-.celluloid { --h: clamp(7.4rem, 11.5vw, 10rem); --cell: calc(var(--h) * 1.7778); position: relative; width: max-content; min-width: 100%; padding: 2.1rem 0; background: #0b1316; box-shadow: 0 26px 40px -24px rgb(0 0 0 / 0.9); }
-.celluloid.is-tall { --h: clamp(12rem, 18.5vw, 16.5rem); --cell: calc(var(--h) * 0.5625); } .is-feature .celluloid { --h: clamp(9.5rem, 18vw, 16rem); }
-.celluloid::before, .celluloid::after { content: ""; position: absolute; left: 0; right: 0; height: 0.72rem; background: repeating-linear-gradient(90deg, transparent 0 7px, #d8dccb 7px 17px, transparent 17px 24px); opacity: 0.85; } .celluloid::before { top: 0.42rem; } .celluloid::after { bottom: 0.42rem; }
-.edge-print { position: absolute; left: 0; right: 0; bottom: 1.28rem; display: flex; color: #e9a13b; font: 500 0.6rem/1 var(--sans); letter-spacing: 0.08em; opacity: 0.8; } .edge-print i { flex: 0 0 var(--cell); padding-left: 0.6rem; font-style: normal; white-space: nowrap; overflow: hidden; }
-.exposed { position: relative; width: calc(var(--n) * var(--cell)); height: var(--h); margin-inline: auto; display: flex; } .exposed img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; }
-.cell { position: relative; flex: 0 0 var(--cell); height: 100%; box-shadow: inset 4px 0 0 #0b1316, inset -4px 0 0 #0b1316; background: rgb(5 12 16 / 0.2); transition: background-color 0.25s; }
-.cell::after { content: ""; position: absolute; inset: -5px 0; border: 3px solid #f5c978; opacity: 0; scale: 0.97; transition: opacity 0.2s, scale 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); pointer-events: none; }
-.cell span { position: absolute; left: 0.8rem; bottom: 0.6rem; padding: 0.35rem 0.55rem 0.3rem; background: #f5c978; color: #143527; font: 400 1rem/1 var(--text); font-variant-numeric: lining-nums tabular-nums; opacity: 0; translate: 0 5px; transition: opacity 0.2s, translate 0.3s; }
-@media (hover: hover) { .cell:hover { background: transparent; } .cell:hover::after { opacity: 1; scale: 1; } .cell:hover span { opacity: 1; translate: 0; } }
-.cell:focus-visible { outline: none; background: transparent; } .cell:focus-visible::after { opacity: 1; scale: 1; } .cell:focus-visible span { opacity: 1; translate: 0; }
-/* The film runs out of the light before it reaches the menus. */
-@media (min-width: 1180px) { .run { -webkit-mask: linear-gradient(90deg, transparent 1.5rem, #000 13rem calc(100% - 13rem), transparent calc(100% - 1.5rem)); mask: linear-gradient(90deg, transparent 1.5rem, #000 13rem calc(100% - 13rem), transparent calc(100% - 1.5rem)); } }
-.cutting-room .stubs { margin-top: var(--s7); }
-
-@media (max-width: 760px) {
-  .cutting-room > header, .take-words { grid-template-columns: minmax(0, 1fr); row-gap: 0.6rem; } .cutting-room > header > *, .take-words > * { grid-column: 1 !important; grid-row: auto !important; margin-top: 0 !important; }
-  .celluloid { --h: 8.4rem; } .celluloid.is-tall { --h: 13.5rem; } .is-feature .celluloid { --h: 10.5rem; } .audience { height: 5.5rem; }
-  /* No hovering here, so the times are always on. */
-  .cell span { opacity: 0.94; translate: 0; font-size: 0.875rem; left: 0.6rem; bottom: 0.45rem; }
-}
 /* A phone on its side: the screen takes the height, and the words sit beside it. */
 @media (max-height: 520px) and (orientation: landscape) {
-  .audience { display: none; }
+  :is(.audience, .valance, .boards), .cinema-screen > .drape { display: none; }
   .cinema-in { flex-direction: row; justify-content: center; padding: 3.25rem var(--edge) 0; gap: 1.5rem; } .cinema-screen { width: min(calc((100svh - 4.75rem) * 1.41421), 62vw); flex: none; }
   .cinema-foot { width: auto; flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 1rem; } .cinema-about { flex: none; font-size: 1rem; } .cinema-title b { font-size: 1.2rem; }
 }
-[data-mode="plain"] .audience { display: none; } [data-mode="plain"] .sitter { animation: none; }
+[data-mode="plain"] :is(.audience, .drape, .valance, .boards) { display: none; } [data-mode="plain"] .cinema-screen::before, [data-mode="plain"] .cinema-screen::after { display: none; } [data-mode="plain"] .cinema-foot { color: inherit; } [data-mode="plain"] .sitter { animation: none; }
 @media (prefers-reduced-motion: reduce) { .leader { display: none; } }
+
+/* The sign outside */
+.marquee { position: relative; width: min(100%, 46rem); padding: clamp(2.2rem, 4.6vw, 3.6rem) clamp(2.2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem); background: #2a1218; box-shadow: 0 0 0 2px #d9a354, 0 0 120px -10px rgb(255 196 110 / 0.4), 0 40px 60px -30px rgb(0 0 0 / 0.8); color: #f8f0dc; rotate: -1.2deg; transform-origin: 50% -30vh; animation: sway 7s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-0.6deg); } to { transform: rotate(0.6deg); } }
+.marquee::before { content: ""; position: absolute; left: 9%; right: 9%; bottom: 100%; height: 30vh; border: solid #d9a354; border-width: 0 3px; opacity: 0.65; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 45%); mask: linear-gradient(transparent, #000 45%); }
+.marquee h2 { font-size: clamp(4.6rem, 13vw, 10.5rem) !important; line-height: 0.86 !important; color: #ffe0a3; text-shadow: 0 0 34px rgb(255 190 100 / 0.55); } .marquee .lead { max-width: 27rem; } .marquee-now { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid rgb(217 163 84 / 0.5); font: 300 1.35rem/1.2 var(--serif); } .marquee-now span { color: #d9a354; }
+.bulbs { position: absolute; inset: 9px; pointer-events: none; --b: radial-gradient(circle, #fff1c9 0 3px, #f3b04e 3.4px 4.6px, rgb(255 180 80 / 0.25) 5px 8px, transparent 9px); background: var(--b) 0 0 / 44px 18px repeat-x, var(--b) 0 100% / 44px 18px repeat-x, var(--b) 0 0 / 18px 44px repeat-y, var(--b) 100% 0 / 18px 44px repeat-y; animation: chase 1.1s steps(2, jump-none) infinite; } .bulbs.is-odd { background-position: 22px 0, 22px 100%, 0 22px, 100% 22px; animation-delay: -0.55s; }
+@keyframes chase { from { opacity: 1; } to { opacity: 0.3; } }
+[data-mode="plain"] :is(.marquee, .bulbs) { animation: none; }
+@media (max-width: 760px) { .cinema-screen > .drape { right: calc(100% + 0.35rem); box-shadow: none; } .cinema-screen > .drape.is-right { right: auto; left: calc(100% + 0.35rem); } .boards { height: 11vh; } }

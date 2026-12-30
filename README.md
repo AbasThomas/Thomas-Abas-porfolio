@@ -19,7 +19,7 @@ npm run lint
 2. The page folds into a plane, loops, and flies past **six projects**. Each has a screen to itself and opens into its own page. The plane rides behind the pictures and only shows itself in the gaps.
 3. It unfolds as **where I've worked**, with the résumé ticket.
 4. It is crumpled in the rain and opened again as **how I work**.
-5. Folded once more, it passes **off the clock** (event passes, and two agents on a string). As night falls it opens in mid-air and becomes the screen for the **films**, with every film laid out below as a strip.
+5. Folded once more, it passes **off the clock** (event passes, and two agents on a string). As night falls it opens in mid-air and becomes the screen of a paper theatre for the **films**, with the set of each film still standing behind it.
 6. It folds again, passes the **hackathons**, and lands beside the reply form.
 
 ## Change the content
@@ -28,7 +28,8 @@ Nearly everything is in `src/data/letter.js`, and each list has a comment above 
 
 | To do this | Edit |
 | --- | --- |
-| Add a film | `films`. Use `src` for a file (MP4, ideally under 30 MB) and `poster` for its picture. Add `tall: true` if it was shot upright. For its strip, put frames side by side in one picture in `public/assets/film/strips/` and list the second each came from in `at`. |
+| Add a film | `films`. Use `src` for a file (MP4, ideally under 30 MB) and `poster` for its picture. Add `tall: true` if it was shot upright. It then appears on the screen with the others. |
+| Change a film’s set | `src/sets/`, one file each, styled in `src/styles/sets.css`. `Films.jsx` pairs them with films by title. Their pictures come from `strip`: frames side by side in one image in `public/assets/film/strips/`, with the second each was taken from in `at`. |
 | Add a hackathon or a result | `hackathons`: each one is a pass on the rail |
 | Add or reorder a project | `projects`: all of them appear at `/#all-projects`, and the first seven are the route. Each stop has its own way of arriving, in `src/components/Scene.jsx` and `src/styles/projects.css`. A new one works without: it simply shows its picture. |
 | Change a job, or its logo | `experience`, and `src/components/Clipped.jsx` for the logo cards |

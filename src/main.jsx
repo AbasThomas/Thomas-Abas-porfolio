@@ -7,6 +7,7 @@ import "./styles/scenes.css";
 import "./styles/projects.css";
 import "./styles/short.css";
 import "./styles/films.css";
+import "./styles/sets.css";
 import "./styles/phone.css";
 import App from "./App.jsx";
 import WatchupInit from "./watchup.jsx";
