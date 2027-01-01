@@ -21,7 +21,7 @@ export const chapters = [
 
 /* Every project. The ones named in `route` are the stops the plane makes, in that order;
    all of them are on the All projects page. A project can leave out anything it doesn't have. */
-const route = ["oracle", "pennypal", "timeshift", "snapid", "bolapsd", "davetheoracle", "zaylevelten"];
+const route = ["oracle", "pennypal", "timeshift", "snapid", "bolapsd", "davetheoracle", "danitheegreatt", "egertton", "zaylevelten"];
 export const projects = [
   {
     id: "oracle",
@@ -119,6 +119,34 @@ export const projects = [
       { label: "Read the source", href: "https://github.com/AbasThomas/davetheoracle" },
     ],
     image: { src: "/assets/work/davetheoracle-hero.webp", w: 1890, h: 936, alt: "Dave The Oracle’s website: his name in large orange letters around him, over a city at night" },
+  },
+  {
+    id: "danitheegreatt",
+    kind: "Artist site",
+    mark: "Live",
+    name: "DaniTheeGreatt",
+    line: "A rapper’s story, set in stones.",
+    about: "A website for the Lagos rapper DaniTheeGreatt. Every picture is set in tens of thousands of stones on black velvet. They catch the light as your cursor moves, and pour into the next picture as you scroll. His twelve releases sit on the face of a clock, and OJAKWU, the record he and his brother Dave made in memory of their father, has a page of its own.",
+    stack: "React, TypeScript, Lenis and raw WebGL2",
+    links: [
+      { label: "See it set", href: "https://danitheegreatt.thomasabas.cv" },
+      { label: "Read the source", href: "https://github.com/AbasThomas/dani" },
+    ],
+    image: { src: "/assets/work/danitheegreatt-hero.webp", w: 1890, h: 936, alt: "DaniTheeGreatt’s website: his name in two lines of white stones on black, with him standing between them" },
+  },
+  {
+    id: "egertton",
+    kind: "Artist site",
+    mark: "Live",
+    name: "Egertton",
+    line: "Eight letters, eight hand signs.",
+    about: "A website for Egertton, a singer, rapper and producer from Benin City. Bats land as the word Obokhian, which means welcome in Bini, and his glasses light up. You can spin the masquerade and make it dance, spray-paint the wall, and play every release. His varsity jacket does itself up at the end.",
+    stack: "TypeScript, GSAP, Lenis and WebGL2",
+    links: [
+      { label: "Obokhian, come in", href: "https://egertton.thomasabas.cv" },
+      { label: "Read the source", href: "https://github.com/AbasThomas/egertton" },
+    ],
+    image: { src: "/assets/work/egertton-hero.webp", w: 1890, h: 936, alt: "Egertton’s website: the word Obokhian in large cream letters behind him, in a red varsity jacket and red glasses with both palms up" },
   },
   {
     id: "zaylevelten",

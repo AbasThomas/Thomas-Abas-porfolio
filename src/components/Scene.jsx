@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Bats, Stones } from "./Flock";
 
 /**
  * A project's picture on the route. Every one arrives in its own way, and something in it won't stay in the frame.
@@ -44,6 +45,12 @@ const Model = () => <img className="model" src="/assets/work/bolapsd-model.webp"
 const Gatefold = ({ p }) => <span className="gate" aria-hidden="true"><span className="gate-face"><Copy p={p} /></span><span className="gate-back" /></span>;
 const Record = () => <span className="record"><i /></span>;
 
+/* DaniTheeGreatt: black velvet, then him, then four thousand stones poured into his name. */
+const Velvet = () => <span className="world velvet" aria-hidden="true"><img src="/assets/work/danitheegreatt-him.webp" width="832" height="849" alt="" loading="lazy" /><Stones /></span>;
+
+/* Egertton: his glasses come on in the dark, and the bats on the wall take it as a sign. */
+const RedNight = () => <span className="world red-night" aria-hidden="true"><i /><img src="/assets/work/egertton-lenses.webp" width="244" height="150" alt="" loading="lazy" /></span>;
+
 /* Zaylevelten: five banners drop in, then the lights find them. */
 const Banners = ({ p }) => <span className="banners" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ "--i": i }}><Copy p={p} /></span>)}</span>;
 const Lights = () => <span className="stage-lights" aria-hidden="true"><i /><i /><i /></span>;
@@ -56,6 +63,8 @@ const parts = {
   snapid: { over: [Photo] },
   bolapsd: { inside: [Shutters], over: [Model] },
   davetheoracle: { under: [Record], over: [Gatefold] },
+  danitheegreatt: { inside: [Velvet] },
+  egertton: { inside: [RedNight], over: [Bats] },
   zaylevelten: { inside: [Banners, Lights] },
 };
 

@@ -70,6 +70,7 @@
 /* Every project has its own colour. */
 .is-oracle { --tone: #46636e; --lean: 1.1deg; } .is-pennypal { --tone: #57b878; --lean: -1.6deg; } .is-timeshift { --tone: #b3a2dd; --lean: 1.8deg; }
 .is-snapid { --tone: #ffd23f; --lean: -1.8deg; } .is-bolapsd { --tone: #c8202c; --lean: 2.6deg; } .is-davetheoracle { --tone: #f0602a; --lean: -1.4deg; }
+.is-danitheegreatt { --tone: #aab0c6; --lean: 1.6deg; } .is-egertton { --tone: #b3161c; --lean: -2.2deg; }
 .is-zaylevelten { --tone: #0f1113; --lean: 0deg; } .is-envvy { --tone: #c98a5b; --lean: -1.6deg; } .is-eventping { --tone: #8c86bd; --lean: -2deg; }
 .is-talentforge { --tone: #7fb0c6; } .is-passmark { --tone: #2f8a5b; } .is-campusconnect { --tone: #8fc1d3; } .is-unibridge { --tone: #e6a68d; } .is-medblock { --tone: #7ba38f; } .is-blox { --tone: #9d8fd0; } .is-hudson { --tone: #d9b48a; } .is-hospital { --tone: #dcefc2; }
 
@@ -109,6 +110,7 @@
 .detail-in { width: min(65rem, calc(100vw - 2 * var(--edge))); margin-inline: auto; padding-top: clamp(3.5rem, 11vh, 6.5rem); }
 .detail-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
 .detail-head h2 { grid-column: 1 / span 8; font: 300 clamp(3.6rem, 11vw, 9rem)/0.92 var(--serif); letter-spacing: -0.04em; margin-left: -0.04em; }
+.is-danitheegreatt .detail-head h2 { font-size: clamp(2.9rem, 8.2vw, 7rem); }
 .detail-head p { grid-column: 9 / -1; font: 300 clamp(1.25rem, 1.9vw, 1.5rem)/1.32 var(--serif); padding-bottom: 0.7em; }
 .detail-hero { position: relative; margin-top: var(--s5); }
 .detail-hero .print { view-transition-name: picture; }

@@ -31,7 +31,7 @@ Nearly everything is in `src/data/letter.js`, and each list has a comment above 
 | Add a film | `films`. Use `src` for a file (MP4, ideally under 30 MB) and `poster` for its picture. Add `tall: true` if it was shot upright. It then appears on the screen with the others. |
 | Change a film’s set | `src/sets/`, one file each, styled in `src/styles/sets.css`. `Films.jsx` pairs them with films by title. Their pictures come from `strip`: frames side by side in one image in `public/assets/film/strips/`, with the second each was taken from in `at`. |
 | Add a hackathon or a result | `hackathons`: each one is a pass on the rail |
-| Add or reorder a project | `projects`: all of them appear at `/#all-projects`, and the first seven are the route. Each stop has its own way of arriving, in `src/components/Scene.jsx` and `src/styles/projects.css`. A new one works without: it simply shows its picture. |
+| Add or reorder a project | `projects`: all of them appear at `/#all-projects`, and `route` is the list of the ones that fly past. Each stop has its own way of arriving, in `src/components/Scene.jsx` and `src/styles/projects.css`. A new one works without: it simply shows its picture. |
 | Change a job, or its logo | `experience`, and `src/components/Clipped.jsx` for the logo cards |
 | Tools and habits | `toolbox`, `habits` |
 | Update the résumé | Edit `tools/resume/resume.html`, print it to PDF from Chrome (A4, no margins, no headers) and save it as `public/Thomas Resume.pdf`. The small picture is `public/assets/resume.webp`. |

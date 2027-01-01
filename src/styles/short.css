@@ -18,7 +18,7 @@
 
 .short section { padding-top: var(--s7); } .short h3 { font: 300 clamp(2rem, 3.6vw, 3rem)/1 var(--serif); letter-spacing: -0.028em; }
 .short-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); margin-bottom: var(--s4); }
-.snaps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s5) var(--gutter); } .snaps li { grid-column: span 3; } .snaps li:nth-child(-n + 3) { grid-column: span 4; }
+.snaps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s5) var(--gutter); } .snaps li { grid-column: span 4; }
 .snaps button { display: block; width: 100%; } .snap { display: block; padding: 8px 8px 0; background: #fdfdf6; box-shadow: 0 1px 1px rgb(12 48 56 / 0.18), 0 16px 26px -14px rgb(12 48 56 / 0.5); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.15); } .snap::after { content: ""; display: block; height: 8px; background: var(--tone); margin: 0 -8px; margin-top: 8px; }
 .snap img { width: 100%; height: auto; aspect-ratio: 1.8; object-fit: cover; } .is-oracle .snap img { object-position: 0 50%; } .is-snapid .snap img { object-position: 0 50%; }
 .snaps b { display: block; margin-top: 1.1rem; font: 300 clamp(1.45rem, 2.1vw, 1.85rem)/1.1 var(--serif); letter-spacing: -0.02em; } .snaps button > span:last-child { display: block; margin-top: 0.35rem; color: var(--soft); font-size: 1.0625rem; line-height: 1.4; }
@@ -32,7 +32,7 @@
 .short .ticket { margin-top: var(--s7); }
 .short footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3); margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--line); }
 
-@media (max-width: 900px) { .snaps li, .snaps li:nth-child(-n + 3) { grid-column: span 6; } .snaps li:first-child { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .snaps li { grid-column: span 6; } .snaps li:first-child { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
   .postcard { grid-template-columns: minmax(0, 1fr); padding: 2.4rem 1.75rem 2rem; } .postcard-says { padding: 0; border: 0; } .short h2 { font-size: clamp(3.2rem, 17vw, 4.6rem); max-width: 60%; }
   .postcard-do { margin-top: var(--s4); } .postcard-do .send { flex: 1 0 100%; text-align: center; }

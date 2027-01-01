@@ -17,6 +17,7 @@ export function useArrivals(root) {
         const r = el.getBoundingClientRect(), from = vh * 0.94, to = Math.min(vh * 0.56 - r.height / 2, vh * 0.42);
         const t = calm() ? 1 : clamp((from - r.top) / (from - to)), o = t * t * (3 - 2 * t);
         if (last.get(el) !== o) { last.set(el, o); el.style.setProperty("--o", o.toFixed(4)); el.classList.toggle("is-in", o > 0.985); }
+        el.arrival = { o, x, y };
         if (!calm()) { el.style.setProperty("--px", x.toFixed(3)); el.style.setProperty("--py", y.toFixed(3)); }
       }
       if (drifting && near.size) ask();

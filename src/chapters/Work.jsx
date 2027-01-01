@@ -23,7 +23,7 @@ export default function Work({ open, visit }) {
           {work.map((p) => (
             <li key={p.id}>
               <button type="button" onClick={() => { sound.cue("tap"); visit(p.id); }}>
-                <span><img src={p.image.src} alt="" width={p.image.w} height={p.image.h} loading="lazy" decoding="async" /></span>{p.name}
+                <span><img src={p.image.src} alt="" width={p.image.w} height={p.image.h} loading="lazy" decoding="async" /></span>{p.name.replace(/([a-z])([A-Z])/g, "$1\u200b$2")}
               </button>
             </li>
           ))}
